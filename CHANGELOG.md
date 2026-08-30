@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-08-30
+
+### Added
+- **Experience**: Added the FelCloud Cloud & DevOps internship (Zuul gating CI on OpenStack, Semaphore UI deployed through a custom Ansible role, and Kodus backed by a self-hosted Qwen2.5-Coder model).
+
+### Changed
+- Updated CV (`cv.pdf`).
+- **Experience**: Reworded the Mayaseen Travel and Tunisie Telecom entries to match the CV.
+- **Projects**: Renamed "Private Cloud & Kubernetes" to "Private Cloud Infrastructure Platform" and rewrote its description to cover the core OpenStack services, Terraform/Heat provisioning, and Helm/Prometheus/Grafana orchestration.
+- **Projects**: Rewrote the Grinta and Stratus ML descriptions and aligned their skill tags with the CV.
+- Standardised date ranges across the Education, Experience, and Extracurriculars sections on en dashes.
+
+### Removed
+- Removed the outdated `cv_v1.pdf` asset.
+
 ## [0.7.0] - 2026-07-26
 
 ### Added
