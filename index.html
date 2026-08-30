@@ -201,13 +201,16 @@
                     <div class="project-img-placeholder"></div>
                     <h3>Grinta</h3>
                     <p class="project-description">
-                        Full-stack sports & fitness community platform featuring AI-powered workout programs, real-time
-                        pose coaching, nutrition tracking, and ML microservices.
+                        Full-stack fitness platform (AI-powered workout programs, real-time pose coaching, nutrition
+                        tracking, gym management, booking) built with Spring Boot REST APIs and an Angular frontend with
+                        role-based access control. ML microservices drive smart recommendations; containerized with
+                        Docker and deployed on the private cloud infrastructure platform.
                     </p>
                     <div class="skills">
                         <span class="skill">Angular</span>
                         <span class="skill">Spring Boot</span>
                         <span class="skill">Machine Learning</span>
+                        <span class="skill">Microservices</span>
                     </div>
                     <div class="project-links" style="margin-top: 20px;">
                         <a href="https://github.com/Mustapha-who/Grinta-angular" target="_blank"
@@ -230,16 +233,19 @@
                 <!-- Private Cloud & Kubernetes -->
                 <div class="project-card">
                     <div class="project-img-placeholder"></div>
-                    <h3>Private Cloud & Kubernetes</h3>
+                    <h3>Private Cloud Infrastructure Platform</h3>
                     <p class="project-description">
-                        IaaS and PaaS environment built with OpenStack and automated Kubernetes deployment via Ansible,
-                        featuring ML-based resource forecasting with Prophet.
+                        Core OpenStack services (Keystone, Neutron, Glance, Heat, Cinder) deployed to build a full
+                        IaaS/PaaS/SaaS cloud environment. Provisioning automated with Ansible, Terraform, and Heat,
+                        Kubernetes orchestration set up with Helm, Prometheus and Grafana monitoring, and Prophet-based
+                        ML models integrated for resource usage forecasting.
                     </p>
                     <div class="skills">
                         <span class="skill">OpenStack</span>
-                        <span class="skill">Kubernetes</span>
                         <span class="skill">Ansible</span>
-                        <span class="skill">Prophet</span>
+                        <span class="skill">Kubernetes</span>
+                        <span class="skill">Docker</span>
+                        <span class="skill">Grafana</span>
                     </div>
                     <div class="project-links" style="margin-top: 20px;">
                         <a href="https://www.linkedin.com/posts/adem-fennani_academicproject-cloudcomputing-privatecloud-activity-7459214842378285056-mSTt?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEOKO0UBd8sdu6rYp7xdnqPm1bastmPNJHA"
@@ -256,13 +262,14 @@
                     <div class="project-img-placeholder"></div>
                     <h3>Stratus ML</h3>
                     <p class="project-description">
-                        ML-powered student analytics web app with Next.js and FastAPI: dropout prediction,
-                        recommendations, segmentation, and more.
+                        Analytics platform using Random Forest, KNN, K-Means, and XGBoost to predict student
+                        performance, assess dropout risk, and generate personalized recommendations. Deployed as a
+                        Next.js and FastAPI app with student and admin dashboards.
                     </p>
                     <div class="skills">
-                        <span class="skill">TypeScript</span>
                         <span class="skill">Next.js</span>
                         <span class="skill">FastAPI</span>
+                        <span class="skill">Machine Learning</span>
                     </div>
                     <div class="project-links" style="margin-top: 20px;">
                         <a href="https://github.com/adem-fennani/stratus-ml" target="_blank" class="btn btn-github"
@@ -478,7 +485,7 @@
                                 <line x1="8" y1="2" x2="8" y2="6"></line>
                                 <line x1="3" y1="10" x2="21" y2="10"></line>
                             </svg>
-                            2022 — Present
+                            2022 – Present
                         </span>
                     </div>
                 </div>
@@ -499,11 +506,29 @@
         <section id="experience" class="section">
             <h2>Experience</h2>
             <div class="timeline">
+                <!-- Cloud & DevOps Intern -->
+                <div class="timeline-item animate-fade-up">
+                    <h3>Cloud &amp; DevOps Intern</h3>
+                    <div class="timeline-company">FelCloud</div>
+                    <div class="timeline-date">July 2026 – August 2026 | Tunis, Tunisia</div>
+                    <div class="timeline-description">
+                        <ul>
+                            <li>Deployed Zuul gating CI on OpenStack to test and gate GitLab merge requests, catching
+                                integration failures that pass individually but break in combination.</li>
+                            <li>Built and deployed Semaphore UI through a custom Ansible role with encrypted credential
+                                storage, enabling browser-driven playbook execution across managed hosts.</li>
+                            <li>Deployed and maintained Kodus, a nine-container application (PostgreSQL, MongoDB,
+                                RabbitMQ) backed by a self-hosted Qwen2.5-Coder model on an OpenAI-compatible endpoint,
+                                using Ansible roles with idempotent reconcile validation.</li>
+                        </ul>
+                    </div>
+                </div>
+
                 <!-- AI Development Intern -->
                 <div class="timeline-item animate-fade-up">
                     <h3>AI Development Intern</h3>
                     <div class="timeline-company">Otospex Solutions</div>
-                    <div class="timeline-date">July 2025 — August 2025 | Djerba, Tunisia</div>
+                    <div class="timeline-date">July 2025 – August 2025 | Djerba, Tunisia</div>
                     <div class="timeline-description">
                         <ul>
                             <li>Designed and developed an AI Agent system to detect and process online orders on an
@@ -519,11 +544,11 @@
                 <div class="timeline-item animate-fade-up">
                     <h3>IT Intern</h3>
                     <div class="timeline-company">Mayaseen Travel</div>
-                    <div class="timeline-date">July - August 2024 | Djerba, Tunisia</div>
+                    <div class="timeline-date">July – August 2024 | Djerba, Tunisia</div>
                     <div class="timeline-description">
                         <ul>
-                            <li>Managed bookings, developed and maintained internal tools, booking systems, and IT
-                                infrastructure for the agency.</li>
+                            <li>Managed booking operations and maintained the agency's internal tools and IT
+                                infrastructure.</li>
                         </ul>
                     </div>
                 </div>
@@ -535,8 +560,8 @@
                     <div class="timeline-date">August 2023 | Djerba, Tunisia</div>
                     <div class="timeline-description">
                         <ul>
-                            <li>Provided technical support to resolve connectivity issues and gained hands-on experience
-                                with network diagnostics and telecom infrastructure.</li>
+                            <li>Traced ADSL/VDSL and FTTH faults across copper and fibre using a line tester, working
+                                directly on distribution frames, patch panels, and customer premises equipment.</li>
                         </ul>
                     </div>
                 </div>
@@ -549,7 +574,7 @@
                 <div class="timeline-item animate-fade-up">
                     <h3>IEEE Volunteer</h3>
                     <div class="timeline-company">IEEE ESPRIT Student Branch</div>
-                    <div class="timeline-date">2022 — Present | Tunis, Tunisia</div>
+                    <div class="timeline-date">2022 – Present | Tunis, Tunisia</div>
                     <div class="timeline-description">
                         <ul>
                             <li>Contributed to organizing technical workshops and seminars on emerging technologies.</li>
