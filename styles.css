@@ -1,4 +1,6 @@
 :root{
+    color-scheme: light;
+
     /* Light/White Theme System */
     --bg-primary: #ffffff;
     --bg-secondary: #f8fafc;
@@ -23,11 +25,50 @@
     --glow-cyan-strong: rgba(0, 209, 255, 0.45);
     --glow-violet-mid: rgba(124, 92, 255, 0.35);
 
+    --overlay-bg: rgba(255, 255, 255, 0.72);
+    --overlay-border: rgba(255, 255, 255, 0.85);
+    --img-placeholder: #e2e8f0;
+    --img-fade: rgba(255, 255, 255, 0.9);
+    --img-fade-start: rgba(255, 255, 255, 0);
+    --toast-bg: rgba(0, 0, 0, 0.7);
+    --linkedin: #0077b5;
+
     /* Aliases used by legacy section styles */
     --secondary-orange: var(--orange-accent);
     --secondary-orange-rgba: var(--orange-accent-rgba);
     --secondary-orange-border: var(--orange-accent-border);
     --muted: var(--text-muted);
+}
+
+/* Dark theme: set on <html> by the inline script in index.html */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-primary: #0b1120;
+    --bg-secondary: #1e293b;
+    --text-primary: #f1f5f9; /* Slate 100 */
+    --text-secondary: #cbd5e1; /* Slate 300 */
+    --text-muted: #94a3b8; /* Slate 400 */
+
+    --orange-accent: #fb923c;
+    --orange-accent-rgba: rgba(251, 146, 60, 0.12);
+    --orange-accent-border: rgba(251, 146, 60, 0.3);
+
+    --accent-cyan: #38bdf8;
+    --accent-cyan-rgba: rgba(56, 189, 248, 0.12);
+    --accent-cyan-border: rgba(56, 189, 248, 0.3);
+
+    --glass-bg: rgba(30, 41, 59, 0.6);
+    --glass-border: rgba(148, 163, 184, 0.18);
+    --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.2);
+
+    --overlay-bg: rgba(15, 23, 42, 0.75);
+    --overlay-border: rgba(148, 163, 184, 0.25);
+    --img-placeholder: #1e293b;
+    --img-fade: rgba(11, 17, 32, 0.9);
+    --img-fade-start: rgba(11, 17, 32, 0);
+    --toast-bg: rgba(51, 65, 85, 0.95);
+    --linkedin: #60b5e8;
 }
 
 * {
@@ -292,7 +333,7 @@ body {
 
 .btn-primary {
     background: var(--text-primary);
-    color: #ffffff;
+    color: var(--bg-primary);
     border-color: var(--text-primary);
 }
 
@@ -434,7 +475,7 @@ body {
     min-height: 0;
     border-radius: 16px;
     overflow: hidden;
-    background: #e2e8f0;
+    background: var(--img-placeholder);
 }
 
 .profile-img-wrap img {
@@ -453,10 +494,10 @@ body {
     bottom: 20px;
     left: 20px;
     right: 20px;
-    background: rgba(255, 255, 255, 0.72);
+    background: var(--overlay-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--overlay-border);
     border-radius: 14px;
     padding: 14px 16px;
     box-shadow: 0 8px 32px -8px rgba(15, 23, 42, 0.12);
@@ -480,7 +521,7 @@ body {
 
 .floating-badge {
     position: absolute;
-    background: #ffffff;
+    background: var(--bg-primary);
     border: 1px solid var(--glass-border);
     color: var(--text-primary);
     font-family: 'JetBrains Mono', monospace;
@@ -606,13 +647,54 @@ body {
     display: block;
 }
 
+/* Theme toggle */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--orange-accent);
+    border-color: var(--orange-accent-border);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+}
+
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
+}
+
 /* Toast */
 #toast{
     position: fixed;
     left: 50%;
     bottom: 32px;
     transform: translateX(-50%) translateY(20px);
-    background: rgba(0,0,0,0.7);
+    background: var(--toast-bg);
     color: #fff;
     padding: 10px 16px;
     border-radius: 999px;
@@ -998,7 +1080,7 @@ body {
 .btn-linkedin:hover {
     background: rgba(0, 119, 181, 0.1);
     border-color: rgba(0, 119, 181, 0.35);
-    color: #0077b5;
+    color: var(--linkedin);
     transform: translateY(-2px);
 }
 
@@ -1212,7 +1294,7 @@ body {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.9) 100%);
+    background: linear-gradient(to bottom, var(--img-fade-start) 30%, var(--img-fade) 100%);
     z-index: 1;
 }
 

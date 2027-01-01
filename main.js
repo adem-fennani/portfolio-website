@@ -1,6 +1,30 @@
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* --- Theme toggle (initial theme is set inline in index.html) --- */
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('theme-toggle');
+  function setTheme(theme){
+    root.dataset.theme = theme;
+    if(themeToggle) themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+  }
+  setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+  if(themeToggle){
+    themeToggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try{ localStorage.setItem('theme', next); }catch(e){ /* storage unavailable */ }
+    });
+  }
+
+  // Follow system changes until the visitor picks a theme
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let saved = null;
+    try{ saved = localStorage.getItem('theme'); }catch(err){ /* storage unavailable */ }
+    if(!saved) setTheme(e.matches ? 'dark' : 'light');
+  });
+
   /* --- Social icons: stagger float delays --- */
   document.querySelectorAll('.social-link').forEach((el, i) => {
     const delay = (Math.random() * 2).toFixed(2);
