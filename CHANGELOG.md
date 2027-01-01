@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2027-01-01
+
+### Added
+- **Dark Mode**: Added a dark theme with a sun/moon toggle button fixed in the top-right corner. It follows the visitor's system preference by default and remembers their choice once they use the toggle.
+
+### Changed
+- Replaced hardcoded light colours in `styles.css` with theme variables so that buttons, overlays, image fades, and the toast adapt to the active theme.
+
 ## [0.8.0] - 2026-08-30
 
 ### Added
